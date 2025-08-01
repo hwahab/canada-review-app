@@ -1,0 +1,17 @@
+const axios = require('axios');
+
+// Replace this with your actual API key
+const API_KEY = 'AIzaSyBXcbDT-jlb7dBWvRom-aYZYcd0llVdujQ';
+
+const searchBusiness = async (query) => {
+try {
+// Step 1: Search for the business using textsearch
+const searchUrl = https://maps.googleapis.com/maps/api/place/textsearch/json;
+const searchRes = await axios.get(searchUrl, {
+params: {
+query: query,
+region: 'ca', // restrict search to Canada
+key: API_KEY
+}
+});
+

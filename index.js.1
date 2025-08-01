@@ -1,0 +1,46 @@
+import axios from "axios";
+
+const handleSearch = async () => {
+  setLoading(true);
+  try {
+    const response = await axios.get(
+      `https://maps.googleapis.com/maps/api/place/textsearch/json`,
+      {
+        params: {
+          query,
+          key: 'AIzaSyBXcbDT-jlb7dBWvRom-aYZYcd0llVdujQ', // replace with your real key
+          region: 'ca', // restrict search to Canada
+        },
+      }
+    );
+
+    const place = response.data.results[0];
+
+    if (!place) {
+      setResults(null);
+      setLoading(false);
+      return;
+    }
+
+    const details = await axios.get(
+      `https://maps.googleapis.com/maps/api/place/details/json`,
+      {
+        params: {
+          place_id: place.place_id,
+          fields: 'name,rating,reviews',
+          key: 'AIzaSyBXcbDT-jlb7dBWvRom-aYZYcd0llVdujQ',
+        },
+      }
+    );
+
+    setResults({
+      name: details.data.result.name,
+      rating: details.data.result.rating,
+      reviews: details.data.result.reviews || [],
+    });
+  } catch (error) {
+    console.error('Error fetching data', error);
+    setResults(null);
+  }
+  setLoading(false);
+};
